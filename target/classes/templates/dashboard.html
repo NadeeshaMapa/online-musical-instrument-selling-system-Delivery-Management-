@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Staff Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-truck"></i> Delivery Staff Portal
+        </a>
+        <a th:href="@{/}" class="btn btn-light">
+            <i class="fas fa-home"></i> Home
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12">
+            <h2><i class="fas fa-tachometer-alt"></i> My Delivery Assignments</h2>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                Welcome to your delivery dashboard. Here are your current assignments.
+            </div>
+
+            <div class="row">
+                <div th:each="delivery : ${deliveries}" class="col-md-6 mb-3">
+                    <div class="card">
+                        <div class="card-header" th:classappend="${delivery.statusText == 'delivered'} ? 'bg-success' :
+                                                              (${delivery.statusText == 'shipped'} ? 'bg-primary' :
+                                                              (${delivery.statusText == 'processing'} ? 'bg-warning' : 'bg-secondary'))">
+                            <h6 class="mb-0 text-white" th:text="${delivery.orderNumber}"></h6>
+                        </div>
+                        <div class="card-body">
+                            <h6 th:text="${delivery.item}"></h6>
+                            <p class="mb-1"><strong>Customer:</strong> <span th:text="${delivery.name}"></span></p>
+                            <p class="mb-1"><strong>Phone:</strong> <span th:text="${delivery.phone}"></span></p>
+                            <p class="mb-2"><strong>Address:</strong> <span th:text="${delivery.address}"></span></p>
+
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span th:switch="${delivery.statusText}" class="badge">
+                                    <span th:case="'delivered'" class="bg-success" th:text="${delivery.statusText}"></span>
+                                    <span th:case="'shipped'" class="bg-primary" th:text="${delivery.statusText}"></span>
+                                    <span th:case="'processing'" class="bg-warning" th:text="${delivery.statusText}"></span>
+                                    <span th:case="*" class="bg-secondary" th:text="${delivery.statusText}"></span>
+                                </span>
+
+                                <div>
+                                    <a th:href="@{/staff/deliveries/{id}(id=${delivery.deliveryId})}"
+                                       class="btn btn-sm btn-info">
+                                        <i class="fas fa-eye"></i> Details
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- Status Update -->
+                            <form th:action="@{/staff/deliveries/update-status}" method="post" class="mt-2">
+                                <input type="hidden" name="deliveryId" th:value="${delivery.deliveryId}">
+                                <div class="input-group input-group-sm">
+                                    <select name="statusText" class="form-select">
+                                        <option value="pending" th:selected="${delivery.statusText == 'pending'}">Pending</option>
+                                        <option value="processing" th:selected="${delivery.statusText == 'processing'}">Processing</option>
+                                        <option value="shipped" th:selected="${delivery.statusText == 'shipped'}">Shipped</option>
+                                        <option value="delivered" th:selected="${delivery.statusText == 'delivered'}">Delivered</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-outline-primary">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${deliveries.empty}" class="alert alert-warning text-center">
+                <i class="fas fa-exclamation-triangle"></i>
+                No delivery assignments found for you.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-truck-fast"></i> Delivery Details
+        </a>
+        <a th:href="@{/manager/dashboard}" class="btn btn-light">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">
+                        <i class="fas fa-info-circle"></i> Delivery Information
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div th:if="${delivery}">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Delivery ID:</strong>
+                                <span th:text="${delivery.deliveryId}"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Order Number:</strong>
+                                <span th:text="${delivery.orderNumber}"></span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Item:</strong>
+                                <span th:text="${delivery.item}"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Customer Name:</strong>
+                                <span th:text="${delivery.name}"></span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Phone:</strong>
+                                <span th:text="${delivery.phone}"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Status:</strong>
+                                <span th:switch="${delivery.statusText}" class="badge">
+                                    <span th:case="'delivered'" class="bg-success" th:text="${delivery.statusText}"></span>
+                                    <span th:case="'shipped'" class="bg-primary" th:text="${delivery.statusText}"></span>
+                                    <span th:case="'processing'" class="bg-warning" th:text="${delivery.statusText}"></span>
+                                    <span th:case="*" class="bg-secondary" th:text="${delivery.statusText}"></span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <strong>Address:</strong>
+                                <p th:text="${delivery.address}" class="mb-0"></p>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Shipping Method:</strong>
+                                <span th:text="${delivery.shippingMethod}"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Shipping Cost:</strong>
+                                <span th:text="${delivery.shippingCost != null} ? 'Rs. ' + ${delivery.shippingCost} : 'N/A'"></span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Tracking Number:</strong>
+                                <span th:text="${delivery.trackingNumber != null} ? ${delivery.trackingNumber} : 'N/A'"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Assigned To:</strong>
+                                <span th:text="${delivery.assignedTo != null} ? ${delivery.assignedTo} : 'Not Assigned'"></span>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <strong>Estimated Delivery:</strong>
+                                <span th:text="${delivery.estimatedDelivery != null} ? ${delivery.estimatedDelivery} : 'Not Set'"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <strong>Actual Delivery:</strong>
+                                <span th:text="${delivery.actualDelivery != null} ? ${delivery.actualDelivery} : 'Not Delivered'"></span>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${delivery.deliveryNotes}">
+                            <div class="col-12">
+                                <strong>Delivery Notes:</strong>
+                                <p th:text="${delivery.deliveryNotes}" class="mb-0"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <div th:unless="${delivery}" class="alert alert-warning">
+                        Delivery not found.
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <a th:href="@{/manager/deliveries/edit/{id}(id=${delivery.deliveryId})}"
+                       class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Edit Delivery
+                    </a>
+                    <a th:href="@{/manager/dashboard}" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> Back to List
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

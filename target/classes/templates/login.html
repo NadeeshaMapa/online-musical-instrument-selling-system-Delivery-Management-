@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MelodyMart - Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #1cc88a;
+            --accent-color: #f8f9fc;
+            --text-color: #5a5c69;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .login-container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(50, 50, 93, 0.1), 0 5px 15px rgba(0, 0, 0, 0.07);
+            background-color: white;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .brand-section {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #224abe 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .brand-section h1 {
+            font-weight: 700;
+            font-size: 2.8rem;
+            margin-bottom: 0;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .brand-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .role-selection .card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-selection .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            z-index: 2;
+        }
+
+        .manager-card::before {
+            background: var(--primary-color);
+        }
+
+        .staff-card::before {
+            background: var(--secondary-color);
+        }
+
+        .role-selection .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-body {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            background-color: rgba(78, 115, 223, 0.1);
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+
+        .staff-card .card-icon {
+            background-color: rgba(28, 200, 138, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .role-selection .card:hover .card-icon {
+            transform: scale(1.1);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .card-text {
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .access-text {
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .manager-card .access-text {
+            background-color: rgba(78, 115, 223, 0.1);
+            color: var(--primary-color);
+        }
+
+        .staff-card .access-text {
+            background-color: rgba(28, 200, 138, 0.1);
+            color: var(--secondary-color);
+        }
+
+        .role-selection .card:hover .access-text {
+            transform: scale(1.05);
+        }
+
+        .footer-text {
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-top: 30px;
+            font-size: 1rem;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(78, 115, 223, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(78, 115, 223, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(78, 115, 223, 0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .login-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .brand-section h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="login-container">
+        <div class="brand-section">
+            <h1>
+                <i class="fas fa-music"></i> MelodyMart
+            </h1>
+            <p>Delivery Management System</p>
+        </div>
+
+        <div class="role-selection">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card manager-card pulse" onclick="location.href='/manager/dashboard'">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h5 class="card-title">Delivery Manager</h5>
+                            <p class="card-text">Manage all deliveries, track performance, and assign staff to delivery routes efficiently.</p>
+                            <div class="access-text">
+                                <i class="fas fa-arrow-right me-2"></i>Access Manager Dashboard
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card staff-card" onclick="location.href='/staff/dashboard'">
+                        <div class="card-body">
+                            <div class="card-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <h5 class="card-title">Delivery Staff</h5>
+                            <p class="card-text">View your assigned deliveries, update status, and manage your delivery schedule.</p>
+                            <div class="access-text">
+                                <i class="fas fa-arrow-right me-2"></i>Access Staff Dashboard
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center footer-text">
+            <p>Select your role to continue to the dashboard</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Add hover effect to cards
+    document.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.classList.add('shadow-lg');
+        });
+
+        card.addEventListener('mouseleave', function() {
+            this.classList.remove('shadow-lg');
+        });
+    });
+</script>
+</body>
+</html>
